@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bdrtxrlebr2tl"]
 
+[ext_resource type="Texture2D" uid="uid://rbi3kilfxrox" path="res://assets/RDT_20261208_1208215336995633737655373.webp" id="1_014kd"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gkh53"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -12,6 +14,10 @@ background_mode = 2
 sky = SubResource("Sky_014kd")
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_360n7"]
+albedo_texture = ExtResource("1_014kd")
+uv1_triplanar = true
+
 [node name="Level1" type="Node3D" unique_id=903660577]
 
 [node name="Environment" type="Node" parent="." unique_id=1149809571]
@@ -22,3 +28,30 @@ shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=75883951]
 environment = SubResource("Environment_bswci")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=102231110]
+transform = Transform3D(0.7071068, 0.5, -0.5, 0, 0.7071068, 0.7071068, 0.7071068, -0.5, 0.5, -6.7262135, 6.0352545, 19.320642)
+projection = 1
+size = 10.0
+
+[node name="WorldGeom" type="Node3D" parent="." unique_id=1079617542]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="WorldGeom" unique_id=1842382510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29965234, 0)
+size = Vector3(60.348, 1, 53.39)
+material = SubResource("StandardMaterial3D_360n7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="WorldGeom" unique_id=1485693650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1309414, 0.55900574, -7.2180176)
+size = Vector3(15.149, 2.852, 13.02)
+material = SubResource("StandardMaterial3D_360n7")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="WorldGeom" unique_id=665751937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.538572, 0.5590067, 8.608057)
+size = Vector3(15.149, 2.852, 13.02)
+material = SubResource("StandardMaterial3D_360n7")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="WorldGeom" unique_id=1361195273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1548815, 0.55900574, 17.331388)
+size = Vector3(15.149, 2.852, 13.02)
+material = SubResource("StandardMaterial3D_360n7")
